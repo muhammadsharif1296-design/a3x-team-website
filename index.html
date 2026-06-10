@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A3X TEAM - Artificial Intelligence. Architecture. Innovation.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #FFE600;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Hexagon Grid Background */
+        #hexagon-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-color: #0a0a0a;
+        }
+
+        /* Main Content Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 5rem;
+            font-weight: 900;
+            letter-spacing: 8px;
+            color: #FFE600;
+            text-shadow: 0 0 20px #FFE600, 0 0 40px #FFE600, 0 0 60px rgba(255, 230, 0, 0.5);
+            margin-bottom: 20px;
+            animation: glow-pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% {
+                text-shadow: 0 0 20px #FFE600, 0 0 40px #FFE600, 0 0 60px rgba(255, 230, 0, 0.5);
+            }
+            50% {
+                text-shadow: 0 0 30px #FFE600, 0 0 60px #FFE600, 0 0 90px rgba(255, 230, 0, 0.8);
+            }
+        }
+
+        .hero .subtitle {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: #FFE600;
+            text-shadow: 0 0 10px rgba(255, 230, 0, 0.5);
+            margin-top: 20px;
+        }
+
+        /* About Section */
+        .about {
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 20px;
+            border-top: 2px solid #FFE600;
+            border-bottom: 2px solid #FFE600;
+        }
+
+        .about h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: #FFE600;
+            text-shadow: 0 0 15px rgba(255, 230, 0, 0.6);
+            margin-bottom: 40px;
+        }
+
+        .about p {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 400;
+            line-height: 1.8;
+            max-width: 800px;
+            color: #FFE600;
+            text-shadow: 0 0 5px rgba(255, 230, 0, 0.3);
+        }
+
+        /* Contact Section */
+        .contact {
+            min-height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 20px;
+            border-bottom: 2px solid #FFE600;
+        }
+
+        .contact h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: #FFE600;
+            text-shadow: 0 0 15px rgba(255, 230, 0, 0.6);
+            margin-bottom: 40px;
+        }
+
+        .contact a {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #FFE600;
+            text-decoration: none;
+            text-shadow: 0 0 10px rgba(255, 230, 0, 0.5);
+            border-bottom: 2px solid #FFE600;
+            padding-bottom: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .contact a:hover {
+            text-shadow: 0 0 20px #FFE600, 0 0 40px #FFE600;
+            letter-spacing: 2px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: rgba(10, 10, 10, 0.95);
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 2px solid #FFE600;
+        }
+
+        footer p {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: #FFE600;
+            text-shadow: 0 0 5px rgba(255, 230, 0, 0.3);
+            letter-spacing: 1px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+                letter-spacing: 4px;
+            }
+
+            .hero .subtitle {
+                font-size: 1rem;
+                letter-spacing: 2px;
+            }
+
+            .about h2, .contact h2 {
+                font-size: 1.8rem;
+                letter-spacing: 2px;
+            }
+
+            .about p {
+                font-size: 1rem;
+            }
+
+            .contact a {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hexagon Grid Canvas -->
+    <canvas id="hexagon-canvas"></canvas>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>A3X TEAM</h1>
+            <p class="subtitle">Artificial Intelligence. Architecture. Innovation.</p>
+        </section>
+
+        <!-- About Section -->
+        <section class="about">
+            <h2>ABOUT</h2>
+            <p>A3X Team is a boutique AI and compute architecture collective. We build next-generation processor concepts and AI-driven systems from the ground up. Currently developing: CPU Dragons Suite — Project CEC.</p>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact">
+            <h2>REACH US</h2>
+            <a href="mailto:Muhammadsharif1296@gmail.com">Muhammadsharif1296@gmail.com</a>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 A3X Team — All Rights Reserved.</p>
+    </footer>
+
+    <!-- Hexagon Grid Animation Script -->
+    <script>
+        const canvas = document.getElementById('hexagon-canvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        // Hexagon Grid Configuration
+        const hexSize = 40;
+        const hexes = [];
+        let time = 0;
+
+        // Initialize hexagon grid
+        function initHexagons() {
+            hexes.length = 0;
+            const cols = Math.ceil(canvas.width / (hexSize * 1.5)) + 2;
+            const rows = Math.ceil(canvas.height / (hexSize * 1.732)) + 2;
+
+            for (let row = 0; row < rows; row++) {
+                for (let col = 0; col < cols; col++) {
+                    const x = col * hexSize * 1.5 - hexSize;
+                    const y = row * hexSize * 1.732 + (col % 2) * hexSize * 0.866 - hexSize;
+                    hexes.push({
+                        x: x,
+                        y: y,
+                        baseX: x,
+                        baseY: y,
+                        opacity: 0.3 + Math.random() * 0.3,
+                        floatSpeed: 0.5 + Math.random() * 1.5,
+                        floatPhase: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+        }
+
+        // Draw a single hexagon
+        function drawHexagon(x, y, size, opacity) {
+            ctx.strokeStyle = `rgba(255, 230, 0, ${opacity})`;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+
+            for (let i = 0; i < 6; i++) {
+                const angle = (i * Math.PI) / 3;
+                const hx = x + size * Math.cos(angle);
+                const hy = y + size * Math.sin(angle);
+                if (i === 0) {
+                    ctx.moveTo(hx, hy);
+                } else {
+                    ctx.lineTo(hx, hy);
+                }
+            }
+            ctx.closePath();
+            ctx.stroke();
+
+            // Add glow effect
+            ctx.strokeStyle = `rgba(255, 230, 0, ${opacity * 0.5})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+        }
+
+        // Animation loop
+        function animate() {
+            // Clear canvas with fade effect
+            ctx.fillStyle = 'rgba(10, 10, 10, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            time += 0.005;
+
+            // Draw and update hexagons
+            hexes.forEach((hex) => {
+                // Floating motion
+                hex.y = hex.baseY + Math.sin(time * hex.floatSpeed + hex.floatPhase) * 15;
+                hex.x = hex.baseX + Math.cos(time * hex.floatSpeed * 0.7 + hex.floatPhase) * 10;
+
+                // Pulse opacity
+                const pulseOpacity = hex.opacity + Math.sin(time * 2 + hex.floatPhase) * 0.2;
+                drawHexagon(hex.x, hex.y, hexSize, Math.max(0.1, pulseOpacity));
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initHexagons();
+        });
+
+        // Start animation
+        initHexagons();
+        animate();
+    </script>
+</body>
+</html>
